@@ -140,7 +140,7 @@ function versionSupported(version: string): boolean {
 }
 
 /** Test hook: force a version for the upgrade-notice visual check. */
-const TEST_VERSION_KEY = 'inline-attachment-paste:test-version'
+const TEST_VERSION_KEY = 'inline-attachment-paste:test-version-v2'
 
 /** The running DSH release version, read from the Client boot manifest. */
 function readDshVersion(): string | undefined {

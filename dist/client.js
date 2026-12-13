@@ -82,7 +82,7 @@ window.__ModuleLoader__.load({
             return compareSemver(parsed, min) >= 0 && compareSemver(parsed, max) < 0;
         }
         /** Test hook: force a version for the upgrade-notice visual check. */
-        const TEST_VERSION_KEY = 'inline-attachment-paste:test-version';
+        const TEST_VERSION_KEY = 'inline-attachment-paste:test-version-v2';
         /** The running DSH release version, read from the Client boot manifest. */
         function readDshVersion() {
             try {
