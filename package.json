@@ -54,5 +54,13 @@
   "devDependencies": {
     "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1",
     "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zha-ji-tui/dsh-inline-attachment-paste.git"
+  },
+  "homepage": "https://github.com/zha-ji-tui/dsh-inline-attachment-paste#readme",
+  "bugs": {
+    "url": "https://github.com/zha-ji-tui/dsh-inline-attachment-paste/issues"
   }
 }
