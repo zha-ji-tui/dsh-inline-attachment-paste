@@ -14,10 +14,6 @@ type DshInputActions = import('@deepseek-ai/dsh-client-ui-conversation/client').
 type DshInputState = import('@deepseek-ai/dsh-client-ui-conversation/client').InputState
 type DshTokenSpan = import('@deepseek-ai/dsh-client-ui-conversation/client').TokenSpan
 
-/** The DSH versions whose Client API this build targets. */
-const MIN_DSH = '0.3.0-rc.1'
-const MAX_DSH_EXCLUSIVE = '0.4.0'
-const SUPPORTED_RANGE = `>=${MIN_DSH} <${MAX_DSH_EXCLUSIVE}`
 
 /** Props the slot framework hands to a `conversation.input.overlay` entry. */
 interface ComposerSlotProps {
@@ -52,7 +48,7 @@ interface HostPathBridge {
 interface ClientModule {
   readonly inject: readonly string[]
   apply(ctx: SlotContext): void
-  readonly __test: TestSurface
+  readonly __test: Record<string, unknown>
 }
 
 /** The loader definition this script registers. */
@@ -67,20 +63,15 @@ interface Window {
   }
 }
 
-/** Test-only surface; the Client loader ignores extra fields on the module. */
-interface TestSurface {
-  collectPasteFiles: typeof collectPasteFiles
-  collectDroppedFiles: typeof collectDroppedFiles
-  markerText: typeof markerText
-  wordStart: typeof wordStart
-  wordEnd: typeof wordEnd
-  parseSemver: typeof parseSemver
-  compareSemver: typeof compareSemver
-  versionSupported: typeof versionSupported
-  readDshVersion: typeof readDshVersion
-}
-
 declare var __DSH_HOST_PATHS__: HostPathBridge | undefined
+
+window.__ModuleLoader__.load({
+  id: 'dsh-inline-attachment-paste',
+  factory(require) {
+/** The DSH versions whose Client API this build targets. */
+const MIN_DSH = '0.3.0-rc.1'
+const MAX_DSH_EXCLUSIVE = '0.4.0'
+const SUPPORTED_RANGE = `>=${MIN_DSH} <${MAX_DSH_EXCLUSIVE}`
 
 /** Report a recoverable plugin failure without ever propagating it. */
 function report(context: string, error: unknown): void {
@@ -254,10 +245,7 @@ function wordEnd(text: string, at: number): number {
 // Client module
 // ---------------------------------------------------------------------------
 
-try {
-  window.__ModuleLoader__.load({
-    id: 'dsh-inline-attachment-paste',
-    factory(require) {
+
       const reactCandidate = require('react')
       if (typeof reactCandidate !== 'object' || reactCandidate === null) {
         throw new Error('inline-attachment-paste: the react module is unavailable')
@@ -519,8 +507,5 @@ try {
         },
       }
       return module
-    },
-  })
-} catch (error) {
-  report('module registration', error)
-}
+  },
+})

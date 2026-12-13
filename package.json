@@ -1,6 +1,6 @@
 {
   "name": "dsh-inline-attachment-paste",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "license": "MIT",
   "description": "Paste files or images into the composer and get an inline marker at the caret while the file is attached to the draft.",
