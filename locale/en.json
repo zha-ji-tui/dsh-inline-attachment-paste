@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Inline attachment paste",
+    "description": "Inserts an inline marker at the caret and attaches pasted files or images to the message.",
+    "detail": "docs/DETAIL.md"
+  }
+}

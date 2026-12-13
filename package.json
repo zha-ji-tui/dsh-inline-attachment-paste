@@ -1,0 +1,58 @@
+{
+  "name": "dsh-inline-attachment-paste",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "Paste files or images into the composer and get an inline marker at the caret while the file is attached to the draft.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "composer",
+    "attachment",
+    "inline",
+    "paste"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1",
+    "typescript": "5.9.3"
+  }
+}
